@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reporte Técnico UPS - ENERGEX S.A. (FRST-031)</title>
+  <style>
+    :root { --primary: #003366; --secondary: #005599; --bg: #f4f6f9; --card: #ffffff; --border: #d1d5db; --text: #1f2937; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding: 15px; }
+    .container { max-width: 1000px; margin: 0 auto; background: var(--card); padding: 20px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    
+    /* LOGO ENERGEX - AHORA USARÁ ARCHIVO LOCAL */
+    .logo-container { text-align: center; margin-bottom: 10px; }
+    .logo-container img { max-width: 300px; height: auto; max-height: 80px; }
+    
+    header { text-align: center; border-bottom: 2px solid var(--primary); padding-bottom: 8px; margin-bottom: 12px; }
+    header h1 { color: var(--primary); font-size: 1.3rem; }
+    header p { color: #6b7280; font-size: 0.8rem; margin-top: 4px; }
+    fieldset { border: 1px solid var(--border); border-radius: 8px; margin-bottom: 12px; padding: 10px; background: #fafafa; page-break-inside: avoid; break-inside: avoid; }
+    fieldset.empty-section { display: none; }
+    legend { font-weight: bold; color: var(--secondary); padding: 0 6px; background: var(--card); border-radius: 4px; font-size: 0.9rem; }
+    .grid { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+    .form-field { margin-bottom: 6px; }
+    .form-field.empty-field { display: none; }
+    label { display: block; font-size: 0.75rem; margin-bottom: 2px; color: #374151; font-weight: 600; }
+    .field-value { font-size: 0.85rem; color: #000; padding: 2px 4px; border-bottom: 1px solid #ccc; min-height: 18px; }
+    .field-value:empty { display: none; }
+    input, select, textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; }
+    textarea { resize: vertical; min-height: 40px; }
+    .radio-group, .check-group { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
+    .radio-group label, .check-group label { font-weight: normal; display: flex; align-items: center; gap: 4px; cursor: pointer; font-size: 0.8rem; }
+    .hidden { display: none !important; }
+    table { width: 100%; border-collapse: collapse; margin: 6px 0; font-size: 0.75rem; }
+    th, td { border: 1px solid var(--border); padding: 4px 5px; text-align: center; }
+    th { background: #e5e7eb; font-weight: 600; }
+    .table-wrap { overflow-x: auto; }
+    .photo-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 6px; }
+    .photo-box { border: 2px dashed var(--border); border-radius: 8px; padding: 6px; text-align: center; background: #f9fafb; }
+    .photo-box img { max-width: 100%; height: 80px; object-fit: cover; border-radius: 6px; margin-top: 4px; display: none; }
+    .photo-box input { display: none; }
+    .photo-box .upload-btn { background: var(--secondary); color: white; padding: 4px 8px; border-radius: 5px; cursor: pointer; display: inline-block; margin-top: 4px; font-size: 0.75rem; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 15px; justify-content: flex-end; }
+    .btn { padding: 8px 12px; border: none; border-radius: 6px; font-weight: 500; cursor: pointer; font-size: 0.85rem; }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: #6b7280; color: white; }
+    .sig-container { border: 1px solid #9ca3af; background: #fff; border-radius: 6px; padding: 6px; margin-top: 6px; }
+    .signature-pad { width: 100%; height: 80px; background: #fafafa; border: 1px dashed #ccc; cursor: crosshair; touch-action: none; border-radius: 4px; }
+    .btn-clear-sig { background: #ef4444; color: white; border: none; padding: 3px 6px; border-radius: 4px; font-size: 0.7rem; cursor: pointer; margin-top: 4px; }
+    .sig-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    
+    /* 🖨️ OPTIMIZACIÓN EXTREMA PARA IMPRESIÓN */
+    @page { margin: 5mm; size: A4; }
+    @media print {
+      body { background: white; margin: 0; padding: 0; font-size: 8pt; line-height: 1.1; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .container { box-shadow: none; border: none; padding: 0; max-width: 100%; margin: 0; }
+      .logo-container { margin-bottom: 5px; }
+      .logo-container img { max-width: 300px; max-height: 60px; }
+      header { margin-bottom: 5px; padding-bottom: 3px; }
+      header h1 { font-size: 10pt; }
+      header p { font-size: 7pt; }
+      fieldset { padding: 4px 6px; margin-bottom: 5px; border: 1px solid #444; background: #fff; }
+      fieldset.empty-section { display: none !important; }
+      legend { font-size: 8pt; padding: 0 3px; color: #000; font-weight: bold; }
+      .grid, .grid-3, .grid-4 { grid-template-columns: repeat(3, 1fr) !important; gap: 3px !important; }
+      .form-field { margin-bottom: 3px; }
+      .form-field.empty-field { display: none !important; }
+      label { font-size: 7pt; margin-bottom: 1px; font-weight: 600; }
+      .field-value { font-size: 7.5pt; padding: 1px 3px; border-bottom: 1px solid #666; }
+      input, select, textarea { font-size: 7.5pt; padding: 1px 3px; border: none; border-bottom: 1px solid #666; }
+      textarea { min-height: 25px; }
+      table { font-size: 6.5pt; margin: 3px 0; }
+      th, td { padding: 2px 3px; border: 1px solid #444; }
+      th { background: #ddd !important; }
+      .photo-section { grid-template-columns: repeat(3, 1fr) !important; gap: 5px; }
+      .photo-box { padding: 3px; border: 1px solid #444; }
+      .photo-box img { display: block !important; height: 50px; width: auto; border: 1px solid #333; }
+      .signature-pad { background: #fff !important; border: 1px solid #333 !important; height: 60px !important; }
+      .actions, .no-print, .btn-clear-sig, .upload-btn { display: none !important; }
+      .sig-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+      fieldset { page-break-inside: avoid; break-inside: avoid; }
+      .radio-group label::before { content: "☑"; margin-right: 2px; }
+      .radio-group label:not(.checked) { display: none; }
+    }
+    @media (max-width: 600px) {
+      .sig-row { grid-template-columns: 1fr; }
+      .grid, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="report-container">
+    <!-- LOGO ENERGEX - USA ARCHIVO LOCAL -->
+    <div class="logo-container">
+      <img src="logo.png" alt="ENERGEX Logo" id="logo-energex">
+    </div>
+    
+    <header>
+      <h1>INFORME TÉCNICO UPS</h1>
+      <p>FRST-031 | Versión 7 | Fecha: 04/04/2022</p>
+    </header>
+
+    <form id="upsForm">
+      <!-- CLIENTE -->
+      <fieldset id="sec-cliente"><legend>📋 Información del Cliente</legend>
+        <div class="grid-4">
+          <div class="form-field"><label>Cliente</label><input type="text" name="cliente" data-section="sec-cliente"></div>
+          <div class="form-field"><label>Dirección</label><input type="text" name="direccion" data-section="sec-cliente"></div>
+          <div class="form-field"><label>Ciudad</label><input type="text" name="ciudad" data-section="sec-cliente"></div>
+          <div class="form-field"><label>OT</label><input type="text" name="ot" data-section="sec-cliente"></div>
+          <div class="form-field"><label>Fecha Servicio</label><input type="date" name="fecha" data-section="sec-cliente"></div>
+          <div class="form-field"><label>Contacto</label><input type="text" name="contacto" data-section="sec-cliente"></div>
+          <div class="form-field"><label>Celular</label><input type="tel" name="celular" data-section="sec-cliente"></div>
+          <div class="form-field"><label>Teléfono</label><input type="tel" name="telefono" data-section="sec-cliente"></div>
+          <div class="form-field"><label>E-mail</label><input type="email" name="email" data-section="sec-cliente"></div>
+        </div>
+      </fieldset>
+
+      <!-- EQUIPO -->
+      <fieldset id="sec-equipo"><legend>🔌 Información del Equipo</legend>
+        <div class="grid-4">
+          <div class="form-field"><label>Marca</label><input type="text" name="marca" data-section="sec-equipo"></div>
+          <div class="form-field"><label>Modelo</label><input type="text" name="modelo" data-section="sec-equipo"></div>
+          <div class="form-field"><label>Capacidad (kVA/kW)</label><input type="text" name="capacidad" data-section="sec-equipo"></div>
+          <div class="form-field"><label>Serie</label><input type="text" name="serie" data-section="sec-equipo"></div>
+          <div class="form-field"><label>Tensión Nominal In (V)</label><input type="number" step="any" name="v_in_nom" data-section="sec-equipo"></div>
+          <div class="form-field"><label>Tensión Nominal Out (V)</label><input type="number" step="any" name="v_out_nom" data-section="sec-equipo"></div>
+          <div class="form-field" style="grid-column: span 2;"><label>Ubicación Exacta</label><input type="text" name="ubicacion" data-section="sec-equipo"></div>
+        </div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="form-field"><label>Tarjeta de Monitoreo</label>
+            <div class="radio-group">
+              <label><input type="radio" name="tarjeta" value="si" data-section="sec-equipo"> Sí</label>
+              <label><input type="radio" name="tarjeta" value="no" data-section="sec-equipo"> No</label>
+            </div>
+          </div>
+          <div class="form-field"><label>Tipo Tarjeta</label>
+            <select name="tipo_tarjeta" data-section="sec-equipo">
+              <option value="">Seleccionar...</option>
+              <option value="ModBus">ModBus</option>
+              <option value="SNMP">SNMP</option>
+              <option value="otro">Otro</option>
+            </select>
+            <input type="text" id="otro_tarjeta" class="hidden" placeholder="Especificar otro" style="margin-top:5px;" data-section="sec-equipo">
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- BATERÍAS -->
+      <fieldset id="sec-baterias"><legend>🔋 Bancos de Baterías</legend>
+        <div class="grid-4">
+          <div class="form-field"><label>Banco Interno: Marca</label><input type="text" name="b_int_marca" data-section="sec-baterias"></div>
+          <div class="form-field"><label>Ref</label><input type="text" name="b_int_ref" data-section="sec-baterias"></div>
+          <div class="form-field"><label>V</label><input type="number" step="any" name="b_int_v" data-section="sec-baterias"></div>
+          <div class="form-field"><label>Ah</label><input type="number" step="any" name="b_int_ah" data-section="sec-baterias"></div>
+          <div class="form-field"><label>Cantidad</label><input type="number" min="0" name="b_int_cant" data-section="sec-baterias"></div>
+          <div class="form-field"><label>Año</label><input type="number" name="b_int_ano" data-section="sec-baterias"></div>
+        </div>
+        <hr style="margin:8px 0; border:0; border-top:1px dashed #ccc;">
+        <div class="grid-4">
+          <div class="form-field"><label>Banco Externo: Marca</label><input type="text" name="b_ext_marca" data-section="sec-baterias"></div>
+          <div class="form-field"><label>Ref</label><input type="text" name="b_ext_ref" data-section="sec-baterias"></div>
+          <div class="form-field"><label>V</label><input type="number" step="any" name="b_ext_v" data-section="sec-baterias"></div>
+          <div class="form-field"><label>Ah</label><input type="number" step="any" name="b_ext_ah" data-section="sec-baterias"></div>
+          <div class="form-field"><label>Cantidad</label><input type="number" min="0" name="b_ext_cant" data-section="sec-baterias"></div>
+          <div class="form-field"><label>Año</label><input type="number" name="b_ext_ano" data-section="sec-baterias"></div>
+        </div>
+      </fieldset>
+
+      <!-- SERVICIO & ANTECEDENTES -->
+      <fieldset id="sec-servicio"><legend>🛠️ Tipo de Servicio & Antecedentes</legend>
+        <div class="check-group">
+          <label><input type="checkbox" name="servicio" value="Mtto General" data-section="sec-servicio"> Mtto General</label>
+          <label><input type="checkbox" name="servicio" value="Mtto Preventivo" data-section="sec-servicio"> Mtto Preventivo</label>
+          <label><input type="checkbox" name="servicio" value="Diagnostico" data-section="sec-servicio"> Diagnóstico</label>
+          <label><input type="checkbox" name="servicio" value="Mtto Correctivo" data-section="sec-servicio"> Mtto Correctivo</label>
+          <label><input type="checkbox" name="servicio" value="Instalación Nuevo" data-section="sec-servicio"> Instalación: Nuevo</label>
+          <label><input type="checkbox" name="servicio" value="Instalación Reparado" data-section="sec-servicio"> Instalación: Reparado</label>
+        </div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="form-field"><label>Estado Inicial</label>
+            <div class="radio-group">
+              <label><input type="radio" name="estado_inicial" value="Normal" data-section="sec-servicio"> Normal</label>
+              <label><input type="radio" name="estado_inicial" value="Apagado" data-section="sec-servicio"> Apagado</label>
+              <label><input type="radio" name="estado_inicial" value="Bypass" data-section="sec-servicio"> Bypass</label>
+              <label><input type="radio" name="estado_inicial" value="Alarmado" data-section="sec-servicio"> Alarmado</label>
+            </div>
+          </div>
+          <div class="form-field"><label>¿Cuáles Alarmas?</label><textarea name="alarmas" class="hidden" placeholder="Describir alarmas..." data-section="sec-servicio"></textarea></div>
+        </div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="form-field"><label>Carga en</label>
+            <div class="radio-group"><label><input type="radio" name="carga_en" value="Equipo" data-section="sec-servicio"> Equipo</label><label><input type="radio" name="carga_en" value="Red Normal" data-section="sec-servicio"> Red Normal</label></div>
+          </div>
+          <div class="form-field"><label>Consulta Log Eventos</label>
+            <div class="radio-group"><label><input type="radio" name="log_eventos" value="Si" data-section="sec-servicio"> Sí</label><label><input type="radio" name="log_eventos" value="N/A" data-section="sec-servicio"> N/A</label></div>
+          </div>
+          <div class="form-field"><label>Consulta al Cliente</label>
+            <div class="radio-group"><label><input type="radio" name="consulta_cliente" value="Si" data-section="sec-servicio"> Sí</label><label><input type="radio" name="consulta_cliente" value="No" data-section="sec-servicio"> No</label></div>
+          </div>
+        </div>
+        <div class="form-field" style="margin-top:8px;"><label>Breve descripción de la operación (últimos días)</label><textarea name="descripcion_op" data-section="sec-servicio"></textarea></div>
+      </fieldset>
+
+      <!-- CONDICIONES OPERACIÓN -->
+      <fieldset id="sec-condiciones"><legend>🌡️ Condiciones de Operación</legend>
+        <div class="grid-4">
+          <div class="form-field"><label>Grado de Polución</label>
+            <div class="radio-group"><label><input type="radio" name="polucion" value="Alta" data-section="sec-condiciones"> Alta</label><label><input type="radio" name="polucion" value="Media" data-section="sec-condiciones"> Media</label><label><input type="radio" name="polucion" value="Baja" data-section="sec-condiciones"> Baja</label></div>
+          </div>
+          <div class="form-field"><label>Bypass Externo</label>
+            <div class="radio-group"><label><input type="radio" name="bypass_ext" value="Si" data-section="sec-condiciones"> Sí</label><label><input type="radio" name="bypass_ext" value="No" data-section="sec-condiciones"> No</label></div>
+            <select name="tipo_bypass" class="hidden" style="margin-top:5px;" data-section="sec-condiciones"><option value="Llave">Llave</option><option value="Breakers">Breakers</option><option value="Contactores">Contactores</option></select>
+          </div>
+          <div class="form-field"><label>Área de Mtto</label>
+            <div class="radio-group"><label><input type="radio" name="area_mtto" value="Adecuada" data-section="sec-condiciones"> Adecuada</label><label><input type="radio" name="area_mtto" value="Reducida" data-section="sec-condiciones"> Reducida</label></div>
+          </div>
+          <div class="form-field"><label>Tipo Ventilación</label>
+            <div class="radio-group"><label><input type="radio" name="ventilacion" value="Forzada" data-section="sec-condiciones"> Forzada</label><label><input type="radio" name="ventilacion" value="Aire Acondicionado" data-section="sec-condiciones"> Aire Acondicionado</label><label><input type="radio" name="ventilacion" value="Natural" data-section="sec-condiciones"> Natural</label></div>
+          </div>
+        </div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="form-field"><label>Planta Eléctrica</label><div class="radio-group"><label><input type="radio" name="planta" value="Si" data-section="sec-condiciones"> Sí</label><label><input type="radio" name="planta" value="No" data-section="sec-condiciones"> No</label></div></div>
+          <div class="form-field"><label>Objetos interrumpen flujo de aire</label><div class="radio-group"><label><input type="radio" name="objetos_aire" value="Si" data-section="sec-condiciones"> Sí</label><label><input type="radio" name="objetos_aire" value="No" data-section="sec-condiciones"> No</label></div></div>
+          <div class="form-field"><label>Temperatura Ambiente (°C)</label><input type="number" step="0.1" name="temp_ambiente" data-section="sec-condiciones"></div>
+        </div>
+      </fieldset>
+
+      <!-- ACTIVIDADES MTTO/DIAGNÓSTICO -->
+      <fieldset id="sec-actividades"><legend>🛠️ Actividades de Mantenimiento y/o Diagnóstico</legend>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <div class="form-field"><label>Autorización Inicio</label><div class="radio-group"><label><input type="radio" name="auth_inicio" value="Si" data-section="sec-actividades"> Sí</label><label><input type="radio" name="auth_inicio" value="No" data-section="sec-actividades"> No</label></div></div>
+          <div class="form-field"><label>Modo Mtto</label><div class="radio-group"><label><input type="radio" name="modo_mtto" value="Apagado" data-section="sec-actividades"> Apagado</label><label><input type="radio" name="modo_mtto" value="Bypass Mtto" data-section="sec-actividades"> Bypass Mtto</label><label><input type="radio" name="modo_mtto" value="Encendida" data-section="sec-actividades"> Encendida</label></div></div>
+          <div class="form-field"><label>¿Requiere desconexión?</label><div class="radio-group"><label><input type="radio" name="req_desc" value="Si" data-section="sec-actividades"> Sí</label><label><input type="radio" name="req_desc" value="No" data-section="sec-actividades"> No</label></div></div>
+        </div>
+        <div class="form-field"><label>Novedad en medición previa de parámetros V e I</label><textarea name="nov_med_prev" data-section="sec-actividades"></textarea></div>
+        <div class="check-group" style="margin-top:8px;">
+          <label><input type="checkbox" name="act_retiro" value="Si" data-section="sec-actividades"> Retiro cubiertas</label>
+          <label><input type="checkbox" name="act_limp_cub" value="Si" data-section="sec-actividades"> Limpieza cubiertas</label>
+          <label><input type="checkbox" name="act_soplado" value="Si" data-section="sec-actividades"> Soplado equipo</label>
+          <label><input type="checkbox" name="act_limp_cable" value="Si" data-section="sec-actividades"> Limpieza cableado</label>
+          <label><input type="checkbox" name="act_limp_tar" value="Si" data-section="sec-actividades"> Limpieza tarjetas</label>
+          <label><input type="checkbox" name="act_limp_vent" value="Si" data-section="sec-actividades"> Limpieza ventiladores</label>
+          <label><input type="checkbox" name="act_limp_filtros" value="Si" data-section="sec-actividades"> Limpieza filtros AC/DC</label>
+          <label><input type="checkbox" name="act_limp_bat" value="Si" data-section="sec-actividades"> Limpieza baterías</label>
+          <label><input type="checkbox" name="act_limp_ct" value="Si" data-section="sec-actividades"> Limpieza Cttres/Rlevos</label>
+          <label><input type="checkbox" name="act_insp_tar" value="Si" data-section="sec-actividades"> Inspección/ajuste tarjetas</label>
+          <label><input type="checkbox" name="act_ajuste_con" value="Si" data-section="sec-actividades"> Ajuste conectores</label>
+          <label><input type="checkbox" name="act_v_cion_trafo" value="Si" data-section="sec-actividades"> V/ción transformadores</label>
+          <label><input type="checkbox" name="act_insp_prot" value="Si" data-section="sec-actividades"> Inspección/Medición elementos protección</label>
+          <label><input type="checkbox" name="act_insp_pot" value="Si" data-section="sec-actividades"> Inspección/Medición elementos potencia</label>
+        </div>
+        <div class="form-field" style="margin-top:8px;"><label>Novedades</label><textarea name="nov_mtto" data-section="sec-actividades"></textarea></div>
+      </fieldset>
+
+      <!-- MEDICIÓN BATERÍAS (DINÁMICA) -->
+      <fieldset id="sec-med-bat"><legend>🔋 Medición de Baterías (V)</legend>
+        <p style="font-size:0.75rem; color:#555; margin-bottom:5px;">💡 Ingresa la cantidad en los campos superiores para generar la tabla de medición individual.</p>
+        <div class="table-wrap" id="contenedor-tablas-baterias">
+          <div id="tabla-bat-int"></div>
+          <div id="tabla-bat-ext" style="margin-top:12px;"></div>
+        </div>
+        <div class="form-field" style="margin-top:8px;"><label>Novedades Baterías</label><textarea name="nov_bat" data-section="sec-med-bat"></textarea></div>
+      </fieldset>
+
+      <!-- CORRECTIVO & INICIO -->
+      <fieldset id="sec-correctivo"><legend>🔍 Actividades Correctivas & Inicio de Equipo</legend>
+        <div class="form-field"><label>Actividades Correctivas (Aplica / No Aplica)</label><textarea name="act_correctivo" data-section="sec-correctivo"></textarea></div>
+        <div class="grid-3" style="margin-top:8px;">
+          <div class="form-field"><label>¿El equipo queda operando correctamente?</label>
+            <div class="radio-group"><label><input type="radio" name="opera_ok" value="Si" data-section="sec-correctivo"> Sí</label><label><input type="radio" name="opera_ok" value="No" data-section="sec-correctivo"> No</label></div>
+          </div>
+          <div class="form-field" style="grid-column: span 2;"><label>¿Por qué?</label><textarea name="por_que_no" data-section="sec-correctivo"></textarea></div>
+        </div>
+      </fieldset>
+
+      <!-- MEDICIÓN PARÁMETROS -->
+      <fieldset id="sec-parametros"><legend>📊 Medición de Parámetros</legend>
+        <table>
+          <tr><th>Parámetro</th><th>Referencia / Tolerancia</th><th>Reales</th><th>Display</th></tr>
+          <tr><th>In (Voltajes)</th><td>+/- 10% Vin nom.</td><td>VR-N: <input type="text" name="in_vrn_r" style="width:50px" data-section="sec-parametros"> VS-N: <input type="text" name="in_vsn_r" style="width:50px" data-section="sec-parametros"> VT-N: <input type="text" name="in_vtn_r" style="width:50px" data-section="sec-parametros"><br>VR-S: <input type="text" name="in_vrs_r" style="width:50px" data-section="sec-parametros"> VS-T: <input type="text" name="in_vst_r" style="width:50px" data-section="sec-parametros"> VT-R: <input type="text" name="in_vtr_r" style="width:50px" data-section="sec-parametros"></td><td>VR-N: <input type="text" name="in_vrn_d" style="width:50px" data-section="sec-parametros"> VS-N: <input type="text" name="in_vsn_d" style="width:50px" data-section="sec-parametros"> VT-N: <input type="text" name="in_vtn_d" style="width:50px" data-section="sec-parametros"><br>VR-S: <input type="text" name="in_vrs_d" style="width:50px" data-section="sec-parametros"> VS-T: <input type="text" name="in_vst_d" style="width:50px" data-section="sec-parametros"> VT-R: <input type="text" name="in_vtr_d" style="width:50px" data-section="sec-parametros"></td></tr>
+          <tr><th>In (Corrientes)</th><td>-</td><td>IR: <input type="text" name="in_ir_r" style="width:45px" data-section="sec-parametros"> IS: <input type="text" name="in_is_r" style="width:45px" data-section="sec-parametros"> IT: <input type="text" name="in_it_r" style="width:45px" data-section="sec-parametros"></td><td>IR: <input type="text" name="in_ir_d" style="width:45px" data-section="sec-parametros"> IS: <input type="text" name="in_is_d" style="width:45px" data-section="sec-parametros"> IT: <input type="text" name="in_it_d" style="width:45px" data-section="sec-parametros"></td></tr>
+          <tr><th>Out (Voltajes)</th><td>+/- 3% Vout nom.</td><td>VR-N: <input type="text" name="out_vrn_r" style="width:50px" data-section="sec-parametros"> VS-N: <input type="text" name="out_vsn_r" style="width:50px" data-section="sec-parametros"> VT-N: <input type="text" name="out_vtn_r" style="width:50px" data-section="sec-parametros"><br>VR-S: <input type="text" name="out_vrs_r" style="width:50px" data-section="sec-parametros"> VS-T: <input type="text" name="out_vst_r" style="width:50px" data-section="sec-parametros"> VT-R: <input type="text" name="out_vtr_r" style="width:50px" data-section="sec-parametros"></td><td>VR-N: <input type="text" name="out_vrn_d" style="width:50px" data-section="sec-parametros"> VS-N: <input type="text" name="out_vsn_d" style="width:50px" data-section="sec-parametros"> VT-N: <input type="text" name="out_vtn_d" style="width:50px" data-section="sec-parametros"><br>VR-S: <input type="text" name="out_vrs_d" style="width:50px" data-section="sec-parametros"> VS-T: <input type="text" name="out_vst_d" style="width:50px" data-section="sec-parametros"> VT-R: <input type="text" name="out_vtr_d" style="width:50px" data-section="sec-parametros"></td></tr>
+          <tr><th>Out (Corrientes)</th><td>Iout ≤ Inom.</td><td>IR: <input type="text" name="out_ir_r" style="width:45px" data-section="sec-parametros"> IS: <input type="text" name="out_is_r" style="width:45px" data-section="sec-parametros"> IT: <input type="text" name="out_it_r" style="width:45px" data-section="sec-parametros"></td><td>IR: <input type="text" name="out_ir_d" style="width:45px" data-section="sec-parametros"> IS: <input type="text" name="out_is_d" style="width:45px" data-section="sec-parametros"> IT: <input type="text" name="out_it_d" style="width:45px" data-section="sec-parametros"></td></tr>
+          <tr><td>Corriente N Entrada</td><td>-</td><td colspan="2"><input type="text" name="i_n_ent" style="width:70px" data-section="sec-parametros"> A | Salida: <input type="text" name="i_n_sal" style="width:70px" data-section="sec-parametros"> A | Tierra: <input type="text" name="i_tierra" style="width:70px" data-section="sec-parametros"> A</td></tr>
+          <tr><td>Nivel de Carga (%)</td><td>-</td><td colspan="2">R: <input type="text" name="carga_r" style="width:45px" data-section="sec-parametros">% | S: <input type="text" name="carga_s" style="width:45px" data-section="sec-parametros">% | T: <input type="text" name="carga_t" style="width:45px" data-section="sec-parametros">%</td></tr>
+          <tr><td>Frecuencia In</td><td>58-62 Hz</td><td><input type="text" name="freq_in_r" style="width:70px" data-section="sec-parametros"> Hz</td><td><input type="text" name="freq_in_d" style="width:70px" data-section="sec-parametros"> Hz</td></tr>
+          <tr><td>Frecuencia Out</td><td>60 +/- 0.1 Hz</td><td><input type="text" name="freq_out_r" style="width:70px" data-section="sec-parametros"> Hz</td><td><input type="text" name="freq_out_d" style="width:70px" data-section="sec-parametros"> Hz</td></tr>
+          <tr><td>Tensión Neutro-Tierra</td><td>-</td><td colspan="2"><input type="text" name="v_nt" style="width:70px" data-section="sec-parametros"> V</td></tr>
+          <tr><td>Tensión DC</td><td>Total / (+) / (-)</td><td colspan="2">Total: <input type="text" name="dc_total" style="width:55px" data-section="sec-parametros"> VDC | (+): <input type="text" name="dc_pos" style="width:55px" data-section="sec-parametros"> VDC | (-): <input type="text" name="dc_neg" style="width:55px" data-section="sec-parametros"> VDC</td></tr>
+        </table>
+      </fieldset>
+
+      <!-- PRUEBAS -->
+      <fieldset id="sec-pruebas"><legend>🔌 Pruebas de Operación</legend>
+        <div class="check-group">
+          <label><input type="checkbox" name="prueba_linea_byp" value="Si" data-section="sec-pruebas"> Transferencia Línea → Bypass</label>
+          <label><input type="checkbox" name="prueba_byp_linea" value="Si" data-section="sec-pruebas"> Transferencia Bypass → Línea</label>
+          <label><input type="checkbox" name="prueba_autonomia" value="Si" data-section="sec-pruebas"> Prueba Autonomía | Tiempo: <input type="text" name="tiempo_aut" style="width:50px; display:inline-block;" data-section="sec-pruebas"> min</label>
+          <label><input type="checkbox" name="prueba_planta" value="Si" data-section="sec-pruebas"> Pruebas con planta</label>
+          <label><input type="checkbox" name="secuencia_fases" value="Si" data-section="sec-pruebas"> Secuencia fases correcta</label>
+        </div>
+        <div class="form-field" style="margin-top:6px;"><label>Frecuencia de Planta</label><input type="text" name="freq_planta" style="width:100px;" data-section="sec-pruebas"> Hz</div>
+      </fieldset>
+
+      <!-- RECOMENDACIONES & TIEMPOS -->
+      <fieldset id="sec-recomendaciones"><legend>📝 Recomendaciones & Tiempos del Servicio</legend>
+        <div class="form-field"><label>Pendientes y/o Recomendaciones (Energex)</label><textarea name="rec_energex" data-section="sec-recomendaciones"></textarea></div>
+        <div class="form-field"><label>Recomendaciones Cliente</label><textarea name="rec_cliente" data-section="sec-recomendaciones"></textarea></div>
+        <div class="grid-4" style="margin-top:8px;">
+          <div class="form-field"><label>Transporte (min)</label><input type="number" name="t_transporte" data-section="sec-recomendaciones"></div>
+          <div class="form-field"><label>Antesala (min)</label><input type="number" name="t_antesala" data-section="sec-recomendaciones"></div>
+          <div class="form-field"><label>Hora Llegada</label><input type="time" name="h_llegada" data-section="sec-recomendaciones"></div>
+          <div class="form-field"><label>Hora Salida</label><input type="time" name="h_salida" data-section="sec-recomendaciones"></div>
+        </div>
+      </fieldset>
+
+      <!-- FIRMAS & EVALUACIÓN -->
+      <fieldset id="sec-firmas"><legend>️ Entrega y Evaluación</legend>
+        <div class="sig-row">
+          <div class="sig-container">
+            <strong>Técnico</strong>
+            <canvas id="sig_tec" class="signature-pad" data-section="sec-firmas"></canvas>
+            <button type="button" class="btn-clear-sig" onclick="clearSig('sig_tec')">🗑️ Limpiar</button>
+            <div class="form-field" style="margin-top:5px;">
+              <label>Nombre</label><input type="text" name="nom_tec" data-section="sec-firmas">
+            </div>
+          </div>
+          <div class="sig-container">
+            <strong>Recibe (Cliente)</strong>
+            <canvas id="sig_cli" class="signature-pad" data-section="sec-firmas"></canvas>
+            <button type="button" class="btn-clear-sig" onclick="clearSig('sig_cli')">🗑️ Limpiar</button>
+            <div class="form-field" style="margin-top:5px;">
+              <label>Nombre</label><input type="text" name="nom_rec" data-section="sec-firmas">
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-top:3px;">
+                <div><label>Celular</label><input type="tel" name="cel_rec" data-section="sec-firmas"></div>
+                <div><label>Teléfono</label><input type="tel" name="tel_rec" data-section="sec-firmas"></div>
+                <div><label>Cargo</label><input type="text" name="cargo_rec" data-section="sec-firmas"></div>
+                <div><label>Sede</label><input type="text" name="sede_rec" data-section="sec-firmas"></div>
+              </div>
+              <label style="margin-top:3px;">Fecha</label><input type="date" name="fecha_rec" data-section="sec-firmas">
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; border-top:1px solid #ddd; padding-top:8px;">
+          <strong>Evaluación del Servicio</strong>
+          <div class="grid-3" style="margin-top:4px;">
+            <div class="form-field"><label>Calidad (1-100)</label><input type="number" min="1" max="100" name="eval_calidad" data-section="sec-firmas"></div>
+            <div class="form-field"><label>Cumplimiento (1-100)</label><input type="number" min="1" max="100" name="eval_cumpl" data-section="sec-firmas"></div>
+            <div class="form-field"><label>Nombre quién califica</label><input type="text" name="nom_califica" data-section="sec-firmas"></div>
+          </div>
+          <div style="margin-top:4px;">
+            <canvas id="sig_cal" class="signature-pad" style="height:70px;" data-section="sec-firmas"></canvas>
+            <button type="button" class="btn-clear-sig" onclick="clearSig('sig_cal')">️ Limpiar</button>
+            <p style="font-size:0.65rem; color:#666; margin-top:3px;">Escala: Excelente (100) | Bueno (90-99) | Aceptable (60-89) | Regular (50-59) | Deficiente (1-49)</p>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- REGISTRO FOTOGRÁFICO -->
+      <fieldset id="sec-fotos"><legend>📷 Registro Fotográfico</legend>
+        <div class="photo-section">
+          <div class="photo-box">
+            <strong> Antes (2 fotos)</strong>
+            <div class="upload-btn" onclick="document.getElementById('foto_antes1').click()">Subir Foto 1</div>
+            <input type="file" id="foto_antes1" accept="image/*" onchange="previewImage(this, 'prev_antes1')">
+            <img id="prev_antes1">
+            <div class="upload-btn" onclick="document.getElementById('foto_antes2').click()">Subir Foto 2</div>
+            <input type="file" id="foto_antes2" accept="image/*" onchange="previewImage(this, 'prev_antes2')">
+            <img id="prev_antes2">
+          </div>
+          <div class="photo-box">
+            <strong>🔧 Durante (2 fotos)</strong>
+            <div class="upload-btn" onclick="document.getElementById('foto_duran1').click()">Subir Foto 1</div>
+            <input type="file" id="foto_duran1" accept="image/*" onchange="previewImage(this, 'prev_duran1')">
+            <img id="prev_duran1">
+            <div class="upload-btn" onclick="document.getElementById('foto_duran2').click()">Subir Foto 2</div>
+            <input type="file" id="foto_duran2" accept="image/*" onchange="previewImage(this, 'prev_duran2')">
+            <img id="prev_duran2">
+          </div>
+          <div class="photo-box">
+            <strong>✅ Después (2 fotos)</strong>
+            <div class="upload-btn" onclick="document.getElementById('foto_desp1').click()">Subir Foto 1</div>
+            <input type="file" id="foto_desp1" accept="image/*" onchange="previewImage(this, 'prev_desp1')">
+            <img id="prev_desp1">
+            <div class="upload-btn" onclick="document.getElementById('foto_desp2').click()">Subir Foto 2</div>
+            <input type="file" id="foto_desp2" accept="image/*" onchange="previewImage(this, 'prev_desp2')">
+            <img id="prev_desp2">
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="actions no-print">
+        <button type="button" class="btn btn-secondary" onclick="saveDraft()">💾 Guardar Borrador</button>
+        <button type="button" class="btn btn-secondary" onclick="clearForm()">🗑️ Limpiar</button>
+        <button type="button" class="btn btn-primary" onclick="exportPDF()">️ Imprimir / Guardar PDF</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Lógica condicional
+    document.querySelectorAll('input[name="estado_inicial"]').forEach(r => r.addEventListener('change', e => {
+      document.querySelector('textarea[name="alarmas"]').classList.toggle('hidden', e.target.value !== 'Alarmado');
+    }));
+    document.querySelector('select[name="tipo_tarjeta"]').addEventListener('change', e => {
+      document.getElementById('otro_tarjeta').classList.toggle('hidden', e.target.value !== 'otro');
+    });
+    document.querySelectorAll('input[name="bypass_ext"]').forEach(r => r.addEventListener('change', e => {
+      document.querySelector('select[name="tipo_bypass"]').classList.toggle('hidden', e.target.value !== 'Si');
+    }));
+
+    // Firma Digital
+    function initSigPad(id) {
+      const canvas = document.getElementById(id);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let isDrawing = false, lastX = 0, lastY = 0;
+
+      function resize() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        canvas.width = canvas.offsetWidth * ratio;
+        canvas.height = canvas.offsetHeight * ratio;
+        ctx.scale(ratio, ratio);
+        ctx.strokeStyle = '#000'; ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      }
+      window.addEventListener('resize', resize); resize();
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        const x = e.touches ? e.touches[0].clientX : e.clientX;
+        const y = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: x - rect.left, y: y - rect.top };
+      }
+
+      function start(e) { isDrawing = true; const p = getPos(e); lastX = p.x; lastY = p.y; }
+      function draw(e) {
+        if (!isDrawing) return; e.preventDefault();
+        const p = getPos(e); ctx.beginPath(); ctx.moveTo(lastX, lastY); ctx.lineTo(p.x, p.y); ctx.stroke();
+        lastX = p.x; lastY = p.y;
+      }
+      function end() { isDrawing = false; }
+
+      canvas.addEventListener('mousedown', start); canvas.addEventListener('mousemove', draw); canvas.addEventListener('mouseup', end); canvas.addEventListener('mouseout', end);
+      canvas.addEventListener('touchstart', start, {passive:false}); canvas.addEventListener('touchmove', draw, {passive:false}); canvas.addEventListener('touchend', end);
+    }
+    window.clearSig = (id) => {
+      const c = document.getElementById(id), ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+    };
+    window.addEventListener('load', () => { initSigPad('sig_tec'); initSigPad('sig_cli'); initSigPad('sig_cal'); });
+
+    // Fotos
+    window.previewImage = (input, imgId) => {
+      const img = document.getElementById(imgId);
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = e => { img.src = e.target.result; img.style.display = 'block'; };
+        reader.readAsDataURL(input.files[0]);
+      }
+    };
+
+    // TABLAS DINÁMICAS DE BATERÍAS
+    function generarTablasBaterias() {
+      const cantInt = parseInt(document.querySelector('input[name="b_int_cant"]').value) || 0;
+      const cantExt = parseInt(document.querySelector('input[name="b_ext_cant"]').value) || 0;
+      
+      const formData = new FormData(document.getElementById('upsForm'));
+      const existingData = {};
+      for (let [key, value] of formData.entries()) {
+        if (key.startsWith('bat_int_') || key.startsWith('bat_ext_')) existingData[key] = value;
+      }
+
+      generarTabla('int', cantInt, document.getElementById('tabla-bat-int'), existingData);
+      generarTabla('ext', cantExt, document.getElementById('tabla-bat-ext'), existingData);
+
+      Object.keys(existingData).forEach(key => {
+        const el = document.querySelector(`input[name="${key}"]`);
+        if (el) el.value = existingData[key];
+      });
+    }
+
+    function generarTabla(tipo, cantidad, contenedor, existingData) {
+      contenedor.innerHTML = '';
+      if (cantidad <= 0) return;
+      
+      let html = `<strong>Banco ${tipo === 'int' ? 'Interno' : 'Externo'} - Medición Individual</strong>
+        <table><tr><th>#</th><th>Ref. Vmin (0.7Ω)</th><th>Medición Real (V)</th></tr>`;
+      
+      for (let i = 1; i <= cantidad; i++) {
+        const name = `bat_${tipo}_med_${i}`;
+        const val = existingData[name] || '';
+        html += `<tr>
+          <td>${i}</td>
+          <td>10.0 V</td>
+          <td><input type="number" step="0.1" name="${name}" value="${val}" placeholder="Ej: 12.4" data-section="sec-med-bat"></td>
+        </tr>`;
+      }
+      html += `</table>`;
+      contenedor.innerHTML = html;
+    }
+
+    document.querySelector('input[name="b_int_cant"]').addEventListener('input', generarTablasBaterias);
+    document.querySelector('input[name="b_ext_cant"]').addEventListener('input', generarTablasBaterias);
+
+    // Guardado/Carga
+    window.saveDraft = () => {
+      const data = new FormData(document.getElementById('upsForm'));
+      const obj = Object.fromEntries(data.entries());
+      localStorage.setItem('upsReportDraft', JSON.stringify(obj));
+      alert('✅ Borrador guardado localmente.');
+    };
+    window.loadDraft = () => {
+      const saved = localStorage.getItem('upsReportDraft');
+      if (!saved) return;
+      const data = JSON.parse(saved);
+      const form = document.getElementById('upsForm');
+      for (const [key, val] of Object.entries(data)) {
+        const el = form.querySelector(`[name="${key}"]`);
+        if (el) {
+          if (el.type === 'checkbox' || el.type === 'radio') el.checked = true;
+          else el.value = val;
+        }
+      }
+      generarTablasBaterias();
+    };
+    window.clearForm = () => {
+      if(confirm('¿Borrar todos los datos y firmas?')) {
+        document.getElementById('upsForm').reset();
+        document.querySelectorAll('.photo-box img').forEach(img => img.style.display = 'none');
+        ['sig_tec','sig_cli','sig_cal'].forEach(id => clearSig(id));
+        document.getElementById('tabla-bat-int').innerHTML = '';
+        document.getElementById('tabla-bat-ext').innerHTML = '';
+        localStorage.removeItem('upsReportDraft');
+      }
+    };
+
+    // 🖨️ EXPORTAR PDF OPTIMIZADO - OCULTA CAMPOS VACÍOS
+    window.exportPDF = () => {
+      // 1. Ocultar secciones y campos vacíos
+      const fieldsets = document.querySelectorAll('fieldset');
+      const fieldsToRestore = [];
+      
+      fieldsets.forEach(fieldset => {
+        const sectionId = fieldset.id;
+        const inputs = fieldset.querySelectorAll('input, select, textarea');
+        let hasValue = false;
+        
+        inputs.forEach(input => {
+          if (input.type === 'checkbox' || input.type === 'radio') {
+            if (input.checked) hasValue = true;
+          } else if (input.value && input.value.trim() !== '') {
+            hasValue = true;
+          }
+        });
+        
+        if (!hasValue && sectionId !== 'sec-firmas') { // Nunca ocultar firmas
+          fieldset.classList.add('empty-section');
+          fieldsToRestore.push(fieldset);
+        }
+      });
+      
+      // 2. Convertir firmas a imágenes
+      const signatures = [];
+      document.querySelectorAll('.signature-pad').forEach(canvas => {
+        if (canvas.getContext('2d').getImageData(0,0,1,1).data[3] > 0) {
+          const img = document.createElement('img');
+          img.src = canvas.toDataURL('image/png');
+          img.className = canvas.className;
+          img.style.width = canvas.style.width || '100%';
+          img.style.height = canvas.style.height || '80px';
+          img.style.background = '#fff';
+          img.dataset.originalId = canvas.id;
+          canvas.parentNode.replaceChild(img, canvas);
+          signatures.push({ img, canvas, id: canvas.id });
+        }
+      });
+
+      // 3. Ejecutar impresión
+      setTimeout(() => {
+        window.print();
+        // 4. Restaurar todo después de imprimir
+        setTimeout(() => {
+          fieldsToRestore.forEach(fs => fs.classList.remove('empty-section'));
+          signatures.forEach(({ img, canvas, id }) => {
+            if (img.parentNode) img.parentNode.replaceChild(canvas, img);
+            initSigPad(id);
+          });
+        }, 800);
+      }, 300);
+    };
+
+    // Auto-save
+    setInterval(() => {
+      const data = new FormData(document.getElementById('upsForm'));
+      localStorage.setItem('upsReportDraft', JSON.stringify(Object.fromEntries(data.entries())));
+    }, 30000);
+
+    window.onload = loadDraft;
+  </script>
+</body>
+</html>
